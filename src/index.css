@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='dark'] {
+  --bg-primary: #0b0b0b;
+  --bg-secondary: #171717;
+  --text-primary: #ffffff;
+  --text-ivory: #f7f3e8;
+  --text-muted: #b6b0a5;
+  --accent-gold: #d4b46a;
+  --accent-sindoor: #7a1f28;
+}
+
+:root[data-theme='light'] {
+  --bg-primary: #faf6ee;
+  --bg-secondary: #f1e8d7;
+  --text-primary: #1a1512;
+  --text-ivory: #1e1814;
+  --text-muted: #5c5145;
+  --accent-gold: #9a6f1f;
+  --accent-sindoor: #7a1f28;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a2e22;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* Rajwadi architectural border & jharokha accents */
+.rajvadi-border {
+  border: 1px solid rgba(212, 180, 106, 0.28);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme='light'] .rajvadi-border {
+  border: 1px solid rgba(154, 111, 31, 0.28);
+  box-shadow: 0 12px 28px -18px rgba(42, 30, 14, 0.18);
+}
+
+.rajvadi-arch {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+.rajvadi-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 180, 106, 0.5), transparent);
+}
+
+/* Harmonized Light Mode Royal Ivory Editorial Theme */
+:root[data-theme='light'] .bg-\[\#0B0B0B\],
+:root[data-theme='light'] .bg-\[\#0B0B0B\]\/92,
+:root[data-theme='light'] .bg-\[\#0B0B0B\]\/95,
+:root[data-theme='light'] .bg-\[\#0B0B0B\]\/85,
+:root[data-theme='light'] .bg-\[\#0B0B0B\]\/90,
+:root[data-theme='light'] .bg-\[\#0B0B0B\]\/80,
+:root[data-theme='light'] .bg-\[\#0B0B0B\]\/70 {
+  background-color: #faf6ee !important;
+}
+
+:root[data-theme='light'] .bg-\[\#171717\],
+:root[data-theme='light'] .bg-\[\#171717\]\/95,
+:root[data-theme='light'] .bg-\[\#171717\]\/70,
+:root[data-theme='light'] .bg-\[\#171717\]\/60,
+:root[data-theme='light'] .bg-\[\#171717\]\/50,
+:root[data-theme='light'] .bg-\[\#171717\]\/40 {
+  background-color: #f1e8d7 !important;
+}
+
+:root[data-theme='light'] .text-white,
+:root[data-theme='light'] .text-\[\#F7F3E8\],
+:root[data-theme='light'] .text-\[\#F7F3E8\]\/90,
+:root[data-theme='light'] .text-\[\#F7F3E8\]\/85,
+:root[data-theme='light'] .text-\[\#F7F3E8\]\/80 {
+  color: #1a1512 !important;
+}
+
+:root[data-theme='light'] .text-\[\#B6B0A5\],
+:root[data-theme='light'] .text-\[\#B6B0A5\]\/80,
+:root[data-theme='light'] .text-\[\#B6B0A5\]\/75,
+:root[data-theme='light'] .text-\[\#B6B0A5\]\/70 {
+  color: #5c5145 !important;
+}
+
+:root[data-theme='light'] .text-\[\#D4B46A\],
+:root[data-theme='light'] .text-\[\#D4B46A\]\/90,
+:root[data-theme='light'] .text-\[\#D4B46A\]\/80,
+:root[data-theme='light'] .text-\[\#D4B46A\]\/70 {
+  color: #8c6318 !important;
+}
+
+:root[data-theme='light'] .bg-\[\#D4B46A\] {
+  background-color: #8c232c !important;
+  color: #faf6ee !important;
+}
+
+:root[data-theme='light'] .bg-\[\#D4B46A\] .text-\[\#0B0B0B\],
+:root[data-theme='light'] .bg-\[\#D4B46A\].text-\[\#0B0B0B\] {
+  color: #faf6ee !important;
+}
+
+:root[data-theme='light'] .border-white\/15,
+:root[data-theme='light'] .border-white\/20,
+:root[data-theme='light'] .border-white\/10,
+:root[data-theme='light'] .border-white\/5 {
+  border-color: rgba(26, 21, 18, 0.14) !important;
+}
+
+:root[data-theme='light'] .border-\[\#D4B46A\],
+:root[data-theme='light'] .border-\[\#D4B46A\]\/60,
+:root[data-theme='light'] .border-\[\#D4B46A\]\/50,
+:root[data-theme='light'] .border-\[\#D4B46A\]\/40,
+:root[data-theme='light'] .border-\[\#D4B46A\]\/35,
+:root[data-theme='light'] .border-\[\#D4B46A\]\/30,
+:root[data-theme='light'] .border-\[\#D4B46A\]\/25,
+:root[data-theme='light'] .border-\[\#D4B46A\]\/20 {
+  border-color: rgba(140, 99, 24, 0.45) !important;
+}
