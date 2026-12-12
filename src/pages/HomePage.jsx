@@ -75,16 +75,20 @@ export default function HomePage() {
         {hero.backgroundVideoUrl ? (
           <video
             src={resolveMediaUrl(hero.backgroundVideoUrl)}
+            poster={hero.backgroundImageUrl ? resolveMediaUrl(hero.backgroundImageUrl) : undefined}
             autoPlay
             muted
             loop
             playsInline
+            preload="metadata"
             className="absolute inset-0 w-full h-full object-cover opacity-35"
           />
         ) : hero.backgroundImageUrl ? (
           <img
             src={resolveMediaUrl(hero.backgroundImageUrl)}
             alt={settings?.brandName || 'Rajvadi Anish Sinh Wedding'}
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover opacity-35"
           />
         ) : null}

@@ -12,6 +12,10 @@ export function resolveMediaUrl(url = '') {
   if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
     return url;
   }
+  // Serve static demo showcase assets directly from the frontend Edge CDN (no backend cold start)
+  if (url.startsWith('/uploads/public/demo/')) {
+    return url;
+  }
   return `${API_BASE}${url.startsWith('/') ? '' : '/'}${url}`;
 }
 
