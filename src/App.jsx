@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { SiteProvider } from './context/SiteContext';
 import { ThemeProvider } from './context/ThemeContext';
+import SmoothScrollProvider from './components/common/SmoothScrollProvider';
+import CinematicIntro from './components/common/CinematicIntro';
 import PublicLayout from './components/layout/PublicLayout';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -33,7 +35,9 @@ export default function App() {
     <HelmetProvider>
       <ThemeProvider>
         <SiteProvider>
-        <BrowserRouter>
+          <SmoothScrollProvider>
+            <CinematicIntro />
+            <BrowserRouter>
           <ScrollToTop />
           <Routes>
             {/* Private Client Gallery & Admin Routes (No Public Navbar/Footer) */}
@@ -71,7 +75,8 @@ export default function App() {
               }
             />
           </Routes>
-        </BrowserRouter>
+          </BrowserRouter>
+          </SmoothScrollProvider>
         </SiteProvider>
       </ThemeProvider>
     </HelmetProvider>

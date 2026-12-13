@@ -19,6 +19,7 @@ import SectionHeading from '../components/common/SectionHeading';
 import EditorialPlaceholder from '../components/common/EditorialPlaceholder';
 import Lightbox from '../components/common/Lightbox';
 import ReelsShowcase from '../components/common/ReelsShowcase';
+import MarqueeStrip from '../components/common/MarqueeStrip';
 import { useSiteData } from '../context/SiteContext';
 import { useTheme } from '../context/ThemeContext';
 import { resolveMediaUrl } from '../utils/api';
@@ -82,7 +83,7 @@ export default function HomePage() {
             loop
             playsInline
             preload="metadata"
-            className="absolute inset-0 w-full h-full object-cover opacity-35"
+            className="absolute inset-0 w-full h-full object-cover opacity-50 scale-[1.02]"
           />
         ) : hero.backgroundImageUrl ? (
           <img
@@ -90,45 +91,60 @@ export default function HomePage() {
             alt={settings?.brandName || 'Rajvadi Anish Sinh Wedding'}
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover opacity-35"
+            className="absolute inset-0 w-full h-full object-cover opacity-50"
           />
         ) : null}
 
         <div
           className={`absolute inset-0 bg-gradient-to-b ${
             isLight
-              ? 'from-[#F7F3E8]/80 via-[#F7F3E8]/35 to-[#F7F3E8]'
-              : 'from-[#0B0B0B]/70 via-[#0B0B0B]/55 to-[#0B0B0B]'
+              ? 'from-[#FAF6EE]/82 via-[#FAF6EE]/45 to-[#FAF6EE]'
+              : 'from-[#0B0B0B]/75 via-[#0B0B0B]/40 to-[#0B0B0B]'
           }`}
         />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(11,11,11,0.65)_100%)]" />
         <ThreeHeroCanvas className="absolute inset-0 w-full h-full" />
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-16">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="inline-flex items-center gap-3 px-4 py-1.5 border border-[#D4B46A]/35 bg-[#171717]/70 backdrop-blur-sm mb-8"
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center gap-3 px-5 py-2 border border-[#D4B46A]/45 bg-[#171717]/65 backdrop-blur-md mb-8"
           >
-            <span className="text-[11px] uppercase tracking-[0.26em] text-[#D4B46A]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D4B46A]" />
+            <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4B46A]">
               {hero.culturalEyebrow || 'Gujarat • Rajwadi Heritage • Destination Weddings'}
             </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.1 }}
-            className="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium text-[#F7F3E8] leading-[1.08] tracking-tight"
+            transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif text-4xl sm:text-6xl lg:text-[4.75rem] font-medium text-[#F7F3E8] leading-[1.06] tracking-tight"
           >
-            {hero.headline || 'Every Wedding Has a Story. We Capture Yours.'}
+            {hero.headline ? (
+              hero.headline.includes('Yours.') ? (
+                <>
+                  {hero.headline.replace('Yours.', '')}
+                  <span className="italic text-[#D4B46A]">Yours.</span>
+                </>
+              ) : (
+                hero.headline
+              )
+            ) : (
+              <>
+                Every Wedding Has a Story. We Capture <span className="italic text-[#D4B46A]">Yours.</span>
+              </>
+            )}
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.22 }}
-            className="mt-6 text-base sm:text-lg text-[#B6B0A5] max-w-2xl mx-auto leading-relaxed"
+            transition={{ duration: 0.9, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 text-base sm:text-lg text-[#F7F3E8]/85 max-w-2xl mx-auto leading-relaxed"
           >
             {hero.subheading ||
               'Wedding Photography & Cinematic Films Crafted to Preserve Your Most Beautiful Memories.'}
@@ -137,34 +153,51 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.34 }}
+            transition={{ duration: 0.9, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
             className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Link
               to="/portfolio"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 border border-[#D4B46A] text-[#F7F3E8] text-xs uppercase tracking-[0.22em] hover:bg-[#D4B46A] hover:text-[#0B0B0B] transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 border border-[#D4B46A] bg-[#0B0B0B]/55 backdrop-blur-sm text-[#F7F3E8] text-xs uppercase tracking-[0.22em] hover:bg-[#D4B46A] hover:text-[#0B0B0B] transition duration-300"
             >
               Explore Our Work <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#D4B46A] text-[#0B0B0B] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#F7F3E8] transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#D4B46A] text-[#0B0B0B] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#F7F3E8] transition duration-300 shadow-[0_10px_30px_-10px_rgba(212,180,106,0.5)]"
             >
               Book Your Wedding
             </Link>
           </motion.div>
 
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10 pt-8 text-left">
-            {GUJARATI_RITUAL_PILLARS.map((pillar) => (
-              <div key={pillar.title} className="px-4 py-3 bg-[#171717]/60 border border-[#D4B46A]/15">
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/15 pt-8 text-left">
+            {GUJARATI_RITUAL_PILLARS.map((pillar, i) => (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.45 + i * 0.1 }}
+                className="px-5 py-4 bg-[#171717]/65 backdrop-blur-md border border-[#D4B46A]/20 hover:border-[#D4B46A]/60 transition"
+              >
                 <p className="text-xs text-[#D4B46A] tracking-wider">{pillar.gujarati}</p>
                 <p className="font-serif text-lg text-[#F7F3E8] mt-0.5">{pillar.title}</p>
                 <p className="text-xs text-[#B6B0A5] mt-1">{pillar.note}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
+
+          <motion.div
+            animate={{ y: [0, 7, 0] }}
+            transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
+            className="mt-10 hidden sm:flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[#D4B46A]/80"
+          >
+            <span>Scroll</span>
+            <span className="w-[1px] h-7 bg-gradient-to-b from-[#D4B46A] to-transparent" />
+          </motion.div>
         </div>
       </section>
+
+      <MarqueeStrip />
 
       {/* 2. Featured Wedding Films */}
       <section className="py-20 sm:py-28 bg-[#0B0B0B] border-t border-white/5">
@@ -261,9 +294,10 @@ export default function HomePage() {
                 return (
                   <motion.div
                     key={item._id}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => lbIndex >= 0 && setLightboxIdx(lbIndex)}
                     className="break-inside-avoid group relative overflow-hidden bg-[#171717] rajvadi-border cursor-pointer"
                   >
@@ -272,18 +306,17 @@ export default function HomePage() {
                         src={resolveMediaUrl(item.imageUrl)}
                         alt={item.altText || item.title}
                         loading="lazy"
-                        className="w-full h-auto object-cover group-hover:scale-[1.03] transition duration-700"
+                        decoding="async"
+                        className="w-full h-auto object-cover group-hover:scale-105 transition duration-700 ease-out"
                       />
                     ) : (
                       <EditorialPlaceholder label={item.title} sublabel={item.category} />
                     )}
-                    <div className="p-4 flex items-center justify-between bg-[#0B0B0B]/85 border-t border-white/5">
-                      <div>
-                        <p className="font-serif text-lg text-[#F7F3E8]">{item.title}</p>
-                        <p className="text-[11px] uppercase tracking-[0.18em] text-[#D4B46A]">
-                          {item.category} • {item.location}
-                        </p>
-                      </div>
+                    <div className="p-4 sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-gradient-to-t sm:from-black/90 sm:via-black/55 sm:to-transparent sm:pt-12 sm:opacity-95 group-hover:opacity-100 transition duration-500">
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#D4B46A]">
+                        {item.category} • {item.location}
+                      </p>
+                      <p className="font-serif text-lg sm:text-xl text-white mt-0.5">{item.title}</p>
                     </div>
                   </motion.div>
                 );
@@ -329,30 +362,37 @@ export default function HomePage() {
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.slice(0, 6).map((service, idx) => (
-              <Link
+              <motion.div
                 key={service._id || service.slug}
-                to={`/services/${service.slug}`}
-                className="group bg-[#171717] rajvadi-border p-7 hover:border-[#D4B46A]/70 transition flex flex-col justify-between"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: (idx % 3) * 0.08 }}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-serif text-2xl text-[#D4B46A]">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <Sparkles className="w-4 h-4 text-[#D4B46A]/60 group-hover:text-[#D4B46A] transition" />
+                <Link
+                  to={`/services/${service.slug}`}
+                  className="group h-full bg-[#171717] rajvadi-border p-7 hover:border-[#D4B46A] hover:-translate-y-1 transition duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="font-serif text-2xl text-[#D4B46A]">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <Sparkles className="w-4 h-4 text-[#D4B46A]/60 group-hover:text-[#D4B46A] transition" />
+                    </div>
+                    {service.gujaratiSubtitle ? (
+                      <p className="text-[11px] text-[#D4B46A]/90 mb-1.5">{service.gujaratiSubtitle}</p>
+                    ) : null}
+                    <h3 className="font-serif text-2xl text-[#F7F3E8] group-hover:text-[#D4B46A] transition">
+                      {service.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-[#B6B0A5] leading-relaxed">{service.shortDescription}</p>
                   </div>
-                  {service.gujaratiSubtitle ? (
-                    <p className="text-[11px] text-[#D4B46A]/90 mb-1.5">{service.gujaratiSubtitle}</p>
-                  ) : null}
-                  <h3 className="font-serif text-2xl text-[#F7F3E8] group-hover:text-[#D4B46A] transition">
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-[#B6B0A5] leading-relaxed">{service.shortDescription}</p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D4B46A]">
-                  View Service <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
-                </span>
-              </Link>
+                  <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D4B46A]">
+                    View Service <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition" />
+                  </span>
+                </Link>
+              </motion.div>
             ))}
           </div>
 
@@ -372,13 +412,21 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5 relative">
             {about.portraitUrl ? (
-              <div className="rajvadi-border p-3 bg-[#0B0B0B]">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+                className="rajvadi-border rajvadi-arch p-3 bg-[#0B0B0B] overflow-hidden"
+              >
                 <img
                   src={resolveMediaUrl(about.portraitUrl)}
                   alt={about.photographerName || 'Anish Sinh'}
-                  className="w-full aspect-[4/5] object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-[4/5] object-cover rajvadi-arch"
                 />
-              </div>
+              </motion.div>
             ) : (
               <div className="relative bg-[#0B0B0B] rajvadi-border p-6">
                 <ThreeGujaratOrbit className="w-full h-80 sm:h-96" />
@@ -435,36 +483,46 @@ export default function HomePage() {
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredStories.length > 0 ? (
-              featuredStories.slice(0, 3).map((story) => (
-                <Link
+              featuredStories.slice(0, 3).map((story, idx) => (
+                <motion.div
                   key={story._id}
-                  to={`/stories/${story.slug}`}
-                  className="group bg-[#171717] rajvadi-border overflow-hidden block"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.6, delay: idx * 0.1 }}
                 >
-                  <div className="aspect-[4/5] overflow-hidden bg-[#0B0B0B]">
-                    {story.coverImage?.url ? (
-                      <img
-                        src={resolveMediaUrl(story.coverImage.url)}
-                        alt={story.coverImage.alt || story.coupleNames}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-                      />
-                    ) : (
-                      <EditorialPlaceholder label={story.coupleNames} sublabel={story.weddingLocation} />
-                    )}
-                  </div>
-                  <div className="p-6">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4B46A]">
-                      {story.weddingLocation} • {story.eventType}
-                    </p>
-                    <h3 className="mt-1.5 font-serif text-2xl text-[#F7F3E8] group-hover:text-[#D4B46A] transition">
-                      {story.coupleNames}
-                    </h3>
-                    {story.summary ? (
-                      <p className="mt-2 text-xs text-[#B6B0A5] line-clamp-2">{story.summary}</p>
-                    ) : null}
-                  </div>
-                </Link>
+                  <Link
+                    to={`/stories/${story.slug}`}
+                    className="group bg-[#171717] rajvadi-border overflow-hidden block hover:-translate-y-1 transition duration-300"
+                  >
+                    <div className="p-4 pb-0">
+                      <div className="aspect-[4/5] overflow-hidden bg-[#0B0B0B] rajvadi-arch border border-[#D4B46A]/20">
+                        {story.coverImage?.url ? (
+                          <img
+                            src={resolveMediaUrl(story.coverImage.url)}
+                            alt={story.coverImage.alt || story.coupleNames}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                          />
+                        ) : (
+                          <EditorialPlaceholder label={story.coupleNames} sublabel={story.weddingLocation} />
+                        )}
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4B46A]">
+                        {story.weddingLocation} • {story.eventType}
+                      </p>
+                      <h3 className="mt-1.5 font-serif text-2xl text-[#F7F3E8] group-hover:text-[#D4B46A] transition">
+                        {story.coupleNames}
+                      </h3>
+                      {story.summary ? (
+                        <p className="mt-2 text-xs text-[#B6B0A5] line-clamp-2">{story.summary}</p>
+                      ) : null}
+                    </div>
+                  </Link>
+                </motion.div>
               ))
             ) : (
               <div className="md:col-span-3 bg-[#171717] rajvadi-border p-10 text-center">
@@ -491,7 +549,8 @@ export default function HomePage() {
       <section className="py-20 sm:py-28 bg-[#171717]/40 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <div className="bg-[#0B0B0B] rajvadi-border p-4">
+            <div className="relative bg-[#0B0B0B] rajvadi-border p-4 overflow-hidden">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,180,106,0.14),transparent_65%)]" />
               <ThreeAlbumViewer
                 materialPreset={albumPreset}
                 isOpen={albumOpen}
