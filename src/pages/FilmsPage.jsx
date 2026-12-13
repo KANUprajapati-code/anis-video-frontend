@@ -5,6 +5,8 @@ import { api, resolveMediaUrl } from '../utils/api';
 import SeoHead from '../components/seo/SeoHead';
 import SectionHeading from '../components/common/SectionHeading';
 import EditorialPlaceholder from '../components/common/EditorialPlaceholder';
+import ReelsShowcase from '../components/common/ReelsShowcase';
+import { useSiteData } from '../context/SiteContext';
 
 const FILM_CATEGORIES = [
   'All',
@@ -16,6 +18,8 @@ const FILM_CATEGORIES = [
 ];
 
 export default function FilmsPage() {
+  const { settings } = useSiteData();
+  const social = settings?.social || {};
   const [category, setCategory] = useState('All');
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -149,6 +153,20 @@ export default function FilmsPage() {
               </p>
             </div>
           )}
+
+          {/* 9:16 Vertical Wedding Reels Showcase */}
+          <div className="mt-20 pt-16 border-t border-white/10 text-center">
+            <SectionHeading
+              eyebrow="Instagram & Vertical Cinema"
+              title="Wedding Reels (9:16)"
+              subtitle="Vertical wedding highlight reels and Gujarati celebration stories from @rajvadi__anish_sinh__81."
+            />
+            <ReelsShowcase
+              reels={social.instagramReels || []}
+              instagramUrl={social.instagramUrl}
+              instagramHandle={social.instagramHandle}
+            />
+          </div>
         </div>
       </div>
     </>

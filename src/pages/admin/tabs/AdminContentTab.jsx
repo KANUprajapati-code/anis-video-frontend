@@ -20,6 +20,14 @@ export default function AdminContentTab() {
     isPublished: true,
   });
 
+  const [reelForm, setReelForm] = useState({
+    title: '',
+    tag: 'GUJARAT',
+    instagramPostUrl: '',
+    posterImageUrl: '',
+    videoUrl: '',
+  });
+
   const loadContent = useCallback(async () => {
     const headers = getAdminAuthHeaders();
     const [sRes, svcRes, tRes] = await Promise.all([
@@ -104,6 +112,34 @@ export default function AdminContentTab() {
   const deleteReview = async (id) => {
     await api.delete(`/admin/testimonials/${id}`, { headers: getAdminAuthHeaders() });
     await loadContent();
+    refreshSiteData();
+  };
+
+  const addInstagramReel = async (e) => {
+    e.preventDefault();
+    const currentReels = settings?.social?.instagramReels || [];
+    const nextReels = [...currentReels, reelForm];
+    const { data } = await api.put(
+      '/admin/settings',
+      { 'social.instagramReels': nextReels },
+      { headers: getAdminAuthHeaders() }
+    );
+    setSettings(data.settings);
+    setReelForm({ title: '', tag: 'GUJARAT', instagramPostUrl: '', posterImageUrl: '', videoUrl: '' });
+    setMsg('Added Instagram / Vertical Reel card.');
+    refreshSiteData();
+  };
+
+  const removeInstagramReel = async (idx) => {
+    const currentReels = settings?.social?.instagramReels || [];
+    const nextReels = currentReels.filter((_, i) => i !== idx);
+    const { data } = await api.put(
+      '/admin/settings',
+      { 'social.instagramReels': nextReels },
+      { headers: getAdminAuthHeaders() }
+    );
+    setSettings(data.settings);
+    setMsg('Removed Reel card.');
     refreshSiteData();
   };
 
@@ -328,6 +364,97 @@ export default function AdminContentTab() {
                 <p className="text-xs text-[#B6B0A5] italic">“{t.quote}”</p>
               </div>
               <button type="button" onClick={() => deleteReview(t._id)} className="text-red-400 p-2">
+                <Trash2 className="w-4 h-4" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Instagram Reels & Vertical 9:16 Showcase */}
+      <div className="bg-[#171717] rajvadi-border p-6 space-y-5">
+        <div>
+          <h3 className="font-serif text-2xl text-[#F7F3E8]">Instagram Reels &amp; 9:16 Highlights</h3>
+          <p className="text-xs text-[#B6B0A5] mt-1">
+            Paste public Instagram Reel/Post URLs (e.g., https://www.instagram.com/reel/...) or upload a 9:16 cover image and MP4 reel.
+          </p>
+        </div>
+
+        <form onSubmit={addInstagramReel} className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input
+            required
+            placeholder="Reel Title (e.g., Kutch Pre-Wedding)"
+            value={reelForm.title}
+            onChange={(e) => setReelForm({ ...reelForm, title: e.target.value })}
+            className="bg-[#0B0B0B] border border-white/15 px-3 py-2 text-sm text-white"
+          />
+          <input
+            placeholder="Tag (e.g., KUTCH • BRIDE)"
+            value={reelForm.tag}
+            onChange={(e) => setReelForm({ ...reelForm, tag: e.target.value })}
+            className="bg-[#0B0B0B] border border-white/15 px-3 py-2 text-sm text-white"
+          />
+          <input
+            placeholder="Instagram Reel/Post URL (optional)"
+            value={reelForm.instagramPostUrl}
+            onChange={(e) => setReelForm({ ...reelForm, instagramPostUrl: e.target.value })}
+            className="bg-[#0B0B0B] border border-white/15 px-3 py-2 text-sm text-white"
+          />
+          <div className="flex gap-2">
+            <input
+              placeholder="Poster Image URL or Upload →"
+              value={reelForm.posterImageUrl}
+              onChange={(e) => setReelForm({ ...reelForm, posterImageUrl: e.target.value })}
+              className="flex-1 bg-[#0B0B0B] border border-white/15 px-3 py-2 text-sm text-white"
+            />
+            <label className="inline-flex items-center gap-1 px-3 py-2 border border-[#D4B46A] text-xs text-[#D4B46A] cursor-pointer">
+              <Upload className="w-3.5 h-3.5" /> Photo
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) =>
+                  uploadAdminAsset(e.target.files?.[0], 'reels', (url) =>
+                    setReelForm((prev) => ({ ...prev, posterImageUrl: url }))
+                  )
+                }
+              />
+            </label>
+          </div>
+          <div className="flex gap-2">
+            <input
+              placeholder="MP4 Video URL or Upload →"
+              value={reelForm.videoUrl}
+              onChange={(e) => setReelForm({ ...reelForm, videoUrl: e.target.value })}
+              className="flex-1 bg-[#0B0B0B] border border-white/15 px-3 py-2 text-sm text-white"
+            />
+            <label className="inline-flex items-center gap-1 px-3 py-2 border border-[#D4B46A] text-xs text-[#D4B46A] cursor-pointer">
+              <Upload className="w-3.5 h-3.5" /> MP4
+              <input
+                type="file"
+                accept="video/mp4,video/webm,video/quicktime"
+                className="hidden"
+                onChange={(e) =>
+                  uploadAdminAsset(e.target.files?.[0], 'reels', (url) =>
+                    setReelForm((prev) => ({ ...prev, videoUrl: url }))
+                  )
+                }
+              />
+            </label>
+          </div>
+          <button type="submit" className="bg-[#D4B46A] text-[#0B0B0B] text-xs uppercase tracking-widest font-semibold py-2.5">
+            Add Reel Card
+          </button>
+        </form>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {(settings.social?.instagramReels || []).map((r, idx) => (
+            <div key={r._id || idx} className="p-3 bg-[#0B0B0B] border border-white/10 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-sm text-white truncate">{r.title}</p>
+                <p className="text-xs text-[#D4B46A] truncate">{r.tag} {r.instagramPostUrl ? `• ${r.instagramPostUrl}` : ''}</p>
+              </div>
+              <button type="button" onClick={() => removeInstagramReel(idx)} className="text-red-400 p-2 shrink-0">
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>

@@ -18,6 +18,7 @@ import ThreeGujaratOrbit from '../components/three/ThreeGujaratOrbit';
 import SectionHeading from '../components/common/SectionHeading';
 import EditorialPlaceholder from '../components/common/EditorialPlaceholder';
 import Lightbox from '../components/common/Lightbox';
+import ReelsShowcase from '../components/common/ReelsShowcase';
 import { useSiteData } from '../context/SiteContext';
 import { useTheme } from '../context/ThemeContext';
 import { resolveMediaUrl } from '../utils/api';
@@ -609,38 +610,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Instagram Gallery Showcase (@rajvadi__anish_sinh__81) */}
+      {/* 9. Instagram Reels & Vertical Story Showcase (@rajvadi__anish_sinh__81) */}
       <section className="py-20 sm:py-24 bg-[#171717]/40 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionHeading
-            eyebrow="Follow Our Latest Work"
+            eyebrow="Reels & Highlights"
             title={social.instagramHandle || '@rajvadi__anish_sinh__81'}
-            subtitle="Daily behind-the-scenes frames from Kutch shoots, Rajwadi bridal portraits, drone reels, and Gujarati wedding celebrations."
+            subtitle="Vertical 9:16 wedding reels, Gujarati ritual highlights, and behind-the-scenes moments. Tap any reel to play or open on Instagram."
           />
 
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {[
-              { tag: 'KUTCH', title: 'White Rann & Heritage' },
-              { tag: 'BRIDE', title: 'Enfolded • Jaymin & Himanshi' },
-              { tag: 'PRE-WEDDING', title: 'Parth & Vidhi • JV Anish' },
-              { tag: 'RING STORY', title: 'Engagement & Gol Dhana' },
-              { tag: 'DRONE SHOOTS', title: 'Aerial Mandap & Baraat' },
-              { tag: 'BTS & REELS', title: 'Gimbal Cinema In Action' },
-            ].map((item) => (
-              <a
-                key={item.tag}
-                href={social.instagramUrl || 'https://www.instagram.com/rajvadi__anish_sinh__81/'}
-                target="_blank"
-                rel="noreferrer"
-                className="group aspect-square bg-[#171717] rajvadi-border flex flex-col items-center justify-center p-4 hover:border-[#D4B46A] transition"
-              >
-                <Instagram className="w-5 h-5 text-[#D4B46A] mb-2 group-hover:scale-110 transition" />
-                <span className="text-[11px] uppercase tracking-[0.2em] text-[#F7F3E8] font-medium">
-                  {item.tag}
-                </span>
-                <span className="text-[11px] text-[#B6B0A5] mt-1 line-clamp-2">{item.title}</span>
-              </a>
-            ))}
+          <ReelsShowcase
+            reels={social.instagramReels || []}
+            instagramUrl={social.instagramUrl}
+            instagramHandle={social.instagramHandle}
+          />
+
+          <div className="mt-8">
+            <a
+              href={social.instagramUrl || 'https://www.instagram.com/rajvadi__anish_sinh__81/'}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 border border-[#D4B46A] text-xs uppercase tracking-[0.2em] text-[#F7F3E8] hover:bg-[#D4B46A] hover:text-[#0B0B0B] transition"
+            >
+              <Instagram className="w-4 h-4" /> Follow {social.instagramHandle || '@rajvadi__anish_sinh__81'}
+            </a>
           </div>
         </div>
       </section>
