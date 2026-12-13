@@ -17,7 +17,7 @@ const NAV_LINKS = [
   { label: 'Contact', to: '/contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenAvailability }) {
   const { settings } = useSiteData();
   const { isLight, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
@@ -106,12 +106,13 @@ export default function Navbar() {
             >
               <Instagram className="w-4 h-4" />
             </a>
-            <Link
-              to="/contact"
+            <button
+              type="button"
+              onClick={() => (onOpenAvailability ? onOpenAvailability() : null)}
               className="hidden sm:inline-flex px-4 py-2 bg-[#D4B46A] text-[#0B0B0B] text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-[#F7F3E8] transition"
             >
-              Book Date
-            </Link>
+              Check Availability
+            </button>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}

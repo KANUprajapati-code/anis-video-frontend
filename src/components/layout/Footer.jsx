@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Mail, MapPin, Phone, Lock } from 'lucide-react';
+import { Instagram, Mail, MapPin, Phone, Lock, ArrowUp } from 'lucide-react';
 import { useSiteData } from '../../context/SiteContext';
 
-export default function Footer() {
+export default function Footer({ onOpenAvailability }) {
   const { settings } = useSiteData();
   const brandName = settings?.brandName || 'Rajvadi Anish Sinh';
   const contact = settings?.contact || {};
@@ -105,6 +105,17 @@ export default function Footer() {
                   </a>
                 </li>
               ) : null}
+              {onOpenAvailability ? (
+                <li className="pt-1">
+                  <button
+                    type="button"
+                    onClick={onOpenAvailability}
+                    className="px-4 py-2 bg-[#D4B46A] text-[#0B0B0B] text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-[#F7F3E8] transition"
+                  >
+                    Check Availability
+                  </button>
+                </li>
+              ) : null}
               <li className="pt-2">
                 <Link
                   to="/admin"
@@ -119,7 +130,16 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B6B0A5]/75">
           <p>© {new Date().getFullYear()} {brandName}. All rights reserved.</p>
-          <p>Crafted for Indian &amp; Gujarati Wedding Heritage.</p>
+          <div className="flex items-center gap-6">
+            <p>Crafted for Indian &amp; Gujarati Wedding Heritage.</p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1 text-[#D4B46A] hover:text-white uppercase tracking-widest text-[11px]"
+            >
+              Back to Top <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>
