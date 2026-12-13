@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Play, Instagram, X, ExternalLink, Volume2, VolumeX } from 'lucide-react';
 import { resolveMediaUrl } from '../../utils/api';
 
@@ -45,21 +45,99 @@ const DEFAULT_REELS = [
   },
 ];
 
+export function extractInstagramPermalink(input = '') {
+  const match = String(input).match(/https?:\/\/(?:www\.)?instagram\.com\/(?:reel|p|tv)\/[A-Za-z0-9_-]+\/?/);
+  return match ? match[0] : '';
+}
+
 function getInstagramEmbedUrl(url = '') {
   const match = String(url).match(/instagram\.com\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/);
-  return match ? `https://www.instagram.com/p/${match[1]}/embed/` : '';
+  return match ? `https://www.instagram.com/reel/${match[1]}/embed/` : '';
 }
 
 export default function ReelsShowcase({ reels = [], instagramUrl, instagramHandle }) {
   const [activeReel, setActiveReel] = useState(null);
   const [muted, setMuted] = useState(true);
 
-  const items = reels.length > 0 ? reels : DEFAULT_REELS;
+  const embeddedReels = (reels || []).filter((r) => Boolean(extractInstagramPermalink(r.instagramPostUrl)));
+  const customVideoReels = (reels || []).filter((r) => !extractInstagramPermalink(r.instagramPostUrl));
+  const verticalCards = customVideoReels.length > 0 ? customVideoReels : DEFAULT_REELS;
+
+  useEffect(() => {
+    if (!embeddedReels.length || typeof window === 'undefined') return;
+
+    const processEmbeds = () => {
+      if (window.instgrm?.Embeds?.process) {
+        window.instgrm.Embeds.process();
+      }
+    };
+
+    if (!document.querySelector('script[src*="instagram.com/embed.js"]')) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.instagram.com/embed.js';
+      script.onload = processEmbeds;
+      document.body.appendChild(script);
+    } else {
+      processEmbeds();
+    }
+  }, [embeddedReels.length, reels]);
 
   return (
     <>
-      <div className="mt-12 flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto pb-4 snap-x snap-mandatory">
-        {items.map((reel, idx) => {
+      {/* Official Embedded Instagram Reels */}
+      {embeddedReels.length > 0 ? (
+        <div className="mt-10 flex flex-wrap justify-center gap-6">
+          {embeddedReels.map((reel, idx) => {
+            const permalink = extractInstagramPermalink(reel.instagramPostUrl);
+            return (
+              <div
+                key={reel._id || idx}
+                className="w-full max-w-[360px] bg-[#171717] rajvadi-border p-3 flex flex-col items-center"
+              >
+                {reel.title ? (
+                  <div className="w-full flex items-center justify-between mb-2 px-1">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#D4B46A]">
+                      {reel.tag || 'INSTAGRAM REEL'}
+                    </span>
+                    <a
+                      href={permalink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[11px] text-[#B6B0A5] hover:text-[#D4B46A] inline-flex items-center gap-1"
+                    >
+                      Open <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                ) : null}
+                <div className="w-full overflow-hidden rounded-sm bg-white">
+                  <blockquote
+                    className="instagram-media"
+                    data-instgrm-captioned=""
+                    data-instgrm-permalink={`${permalink}?utm_source=ig_embed&utm_campaign=loading`}
+                    data-instgrm-version="14"
+                    style={{
+                      background: '#FFF',
+                      border: 0,
+                      margin: 0,
+                      width: '100%',
+                      minWidth: '280px',
+                    }}
+                  >
+                    <a href={permalink} target="_blank" rel="noreferrer" className="block p-6 text-xs text-black">
+                      View Reel on Instagram
+                    </a>
+                  </blockquote>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {/* Vertical 9:16 Video & Photo Reels Strip */}
+      <div className="mt-10 flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto pb-4 snap-x snap-mandatory">
+        {verticalCards.map((reel, idx) => {
           const poster = resolveMediaUrl(reel.posterImageUrl || '/uploads/public/demo/indian-bride-groom.jpg');
           const videoSrc = reel.videoUrl ? resolveMediaUrl(reel.videoUrl) : '';
           const embedSrc = getInstagramEmbedUrl(reel.instagramPostUrl);
@@ -77,11 +155,8 @@ export default function ReelsShowcase({ reels = [], instagramUrl, instagramHandl
                 decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
               />
-
-              {/* Subtle vertical Reels gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/30" />
 
-              {/* Top Reel badge */}
               <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
                 <span className="px-2.5 py-1 bg-black/55 backdrop-blur-sm border border-[#D4B46A]/40 text-[10px] uppercase tracking-[0.18em] text-[#D4B46A]">
                   {reel.tag || 'REEL'}
@@ -91,7 +166,6 @@ export default function ReelsShowcase({ reels = [], instagramUrl, instagramHandl
                 </span>
               </div>
 
-              {/* Bottom caption */}
               <div className="absolute bottom-3 left-3 right-3 text-left">
                 <p className="font-serif text-xl text-white leading-snug">{reel.title}</p>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#D4B46A]">

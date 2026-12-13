@@ -117,8 +117,14 @@ export default function AdminContentTab() {
 
   const addInstagramReel = async (e) => {
     e.preventDefault();
+    const rawUrl = reelForm.instagramPostUrl || '';
+    const extracted = rawUrl.match(/https?:\/\/(?:www\.)?instagram\.com\/(?:reel|p|tv)\/[A-Za-z0-9_-]+\/?/);
+    const cleanReel = {
+      ...reelForm,
+      instagramPostUrl: extracted ? extracted[0] : rawUrl,
+    };
     const currentReels = settings?.social?.instagramReels || [];
-    const nextReels = [...currentReels, reelForm];
+    const nextReels = [...currentReels, cleanReel];
     const { data } = await api.put(
       '/admin/settings',
       { 'social.instagramReels': nextReels },
